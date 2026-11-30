@@ -25,7 +25,10 @@ jobs:
       - name: Build
         working-directory: ${{ env.PROJECT }}
         run: ./gradlew build --no-daemon
+      - name: List built jars (for debugging if the next step ever finds nothing)
+        working-directory: ${{ env.PROJECT }}
+        run: find . -path '*/build/libs/*.jar'
       - uses: actions/upload-artifact@v4
         with:
           name: pista-client-jar
-          path: ${{ env.PROJECT }}/build/libs/pista-client-*.jar
+          path: ${{ env.PROJECT }}/build/libs/*.jar
