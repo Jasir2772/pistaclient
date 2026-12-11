@@ -52,8 +52,8 @@ jobs:
         working-directory: ${{ steps.prep.outputs.dir }}
         run: |
           mkdir -p /tmp/selftest
-          javac -d /tmp/selftest $(find src/main/java/nova/core tools/selftest -name '*.java')
-          java -cp /tmp/selftest nova.core.CoreSelfTest
+          javac -d /tmp/selftest $(find src/main/java/exez/core tools/selftest -name '*.java')
+          java -cp /tmp/selftest exez.core.CoreSelfTest
 
       - name: Build mod
         working-directory: ${{ steps.prep.outputs.dir }}
@@ -62,7 +62,7 @@ jobs:
       - name: Upload mod jar
         uses: actions/upload-artifact@v4
         with:
-          name: nova-client
+          name: exez_client
           path: |
             ${{ steps.prep.outputs.dir }}/build/libs/*.jar
             !${{ steps.prep.outputs.dir }}/build/libs/*-sources.jar
